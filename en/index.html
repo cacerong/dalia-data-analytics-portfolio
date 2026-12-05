@@ -1,2 +1,322 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Dalia | Data Analytics Portfolio</title></head><body><a href="../">Dalia portfolio</a></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Camilo Andrés Cerón Godoy's data analytics portfolio. Follow the Dalia case study from source CSVs to SQL, business intelligence, and cloud exercises.">
+  <meta name="theme-color" content="#181719">
+  <meta property="og:title" content="Dalia | Data Analytics Portfolio">
+  <meta property="og:description" content="Explore a fictional music software business through a reproducible data pipeline, sales analysis, and cloud exercises.">
+  <meta property="og:type" content="website">
+  <title>Dalia | Data Analytics Portfolio</title>
+  <link rel="canonical" href="https://cacerong.github.io/dalia-data-analytics-portfolio/en/">
+  <link rel="alternate" hreflang="es" href="https://cacerong.github.io/dalia-data-analytics-portfolio/">
+  <link rel="alternate" hreflang="en" href="https://cacerong.github.io/dalia-data-analytics-portfolio/en/">
+  <link rel="stylesheet" href="../styles.css?v=bilingue">
+  <script defer src="../script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <a class="brand" href="#home" aria-label="Dalia, back to the top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Dalia</span>
+      <small>data case</small>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false" data-menu-button>
+      <span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation" data-menu>
+      <a href="#case-study">Case study</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#projects">Projects</a>
+      <a href="#cloud">Cloud</a>
+      <a href="#contact">Contact</a>
+      <a href="#downloads" class="nav-cta">Browse files</a>
+    </nav>
+    <a class="language-link" href="../" hreflang="es" lang="es" aria-label="Versión en español">ES</a>
+  </header>
+
+  <main id="content">
+    <section class="hero" id="home">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span></span> Dalia case study</p>
+        <h1>Data Analytics Portfolio</h1>
+        <p class="hero-byline"><strong>Camilo Andrés Cerón Godoy</strong> · Data Analyst</p>
+        <p class="hero-lead">I used 17 synthetic CSV files to build a data pipeline for Dalia, a fictional audio plugin company. Explore the Excel and Google Sheets analysis, the SQL model, the BI reports, and the cloud exercises.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore the five projects</a>
+          <a class="button button-ghost" href="#excel-preview">Preview the analysis</a>
+        </div>
+        <p class="hero-note">Synthetic data · Colombian pesos (COP) · 2024–2026</p>
+      </div>
+
+      <section class="hero-timeline" aria-labelledby="data-flow-title">
+        <div class="timeline-heading">
+          <h2 id="data-flow-title">Data pipeline</h2>
+          <a href="#architecture">See the architecture <span aria-hidden="true">↓</span></a>
+        </div>
+        <ol class="timeline-steps" role="list">
+          <li>
+            <span class="timeline-number" aria-hidden="true">01</span>
+            <div><strong>Source CSVs</strong><small>17 source files</small></div>
+          </li>
+          <li>
+            <span class="timeline-number" aria-hidden="true">02</span>
+            <div><strong>Staging</strong><small>Data ingestion</small></div>
+          </li>
+          <li>
+            <span class="timeline-number" aria-hidden="true">03</span>
+            <div><strong>SQL core</strong><small>Types and relationships</small></div>
+          </li>
+          <li>
+            <span class="timeline-number" aria-hidden="true">04</span>
+            <div><strong>Data mart</strong><small>Business views</small></div>
+          </li>
+          <li>
+            <span class="timeline-number" aria-hidden="true">05</span>
+            <div><strong>BI</strong><small>Reports and dashboards</small></div>
+          </li>
+        </ol>
+      </section>
+
+      <aside class="workbook-card reveal" data-delay="1" aria-labelledby="hero-excel">
+        <p class="workbook-label">Excel summary preview</p>
+        <h2 id="hero-excel">Net revenue by product</h2>
+        <p class="workbook-unit">Millions of Colombian pesos</p>
+        <ul class="product-bars">
+          <li style="--share:100%"><span>Amplifier</span><strong>$198.4M</strong><i aria-hidden="true"></i></li>
+          <li style="--share:29.84%"><span><span lang="es">Rojo</span> · Fuzz</span><strong>$59.2M</strong><i aria-hidden="true"></i></li>
+          <li style="--share:28.76%"><span><span lang="es">Negro</span> · Distortion</span><strong>$57.1M</strong><i aria-hidden="true"></i></li>
+          <li style="--share:20.73%"><span><span lang="es">Blanco</span> · Overdrive</span><strong>$41.1M</strong><i aria-hidden="true"></i></li>
+        </ul>
+        <a href="../downloads/Dalia_Base_Datos_Excel.xlsx" download>Download the Excel workbook ↗</a>
+      </aside>
+    </section>
+
+    <section class="metric-strip" aria-label="Key results">
+      <article><strong>$355.9M</strong><span>net revenue (COP)</span></article>
+      <article><strong>66.7%</strong><span>contribution margin</span></article>
+      <article><strong>1,800</strong><span>orders analyzed</span></article>
+      <article><strong>22.4%</strong><span>trial conversion rate</span></article>
+      <article><strong>17</strong><span>source CSV files</span></article>
+    </section>
+
+    <section class="section case-section" id="case-study">
+      <div class="section-heading reveal">
+        <p class="kicker">01 · The challenge</p>
+        <h2>Dalia outgrew its spreadsheets.</h2>
+        <p>Dalia initially tracked operations in Excel and Google Sheets. As sales grew and the catalog expanded, the business needed a shared source of data, consistent rules, and datasets ready for BI tools.</p>
+      </div>
+
+      <div class="challenge-grid">
+        <article class="challenge-card reveal">
+          <span class="card-index">A</span>
+          <h3>Separate sources</h3>
+          <p>Sales, payroll, campaigns, licenses, and support data came from different systems.</p>
+        </article>
+        <article class="challenge-card reveal" data-delay="1">
+          <span class="card-index">B</span>
+          <h3>Inconsistent data</h3>
+          <p>City names, payment methods, postal codes, and digital audio workstation (DAW) names needed standardization.</p>
+        </article>
+        <article class="challenge-card reveal" data-delay="2">
+          <span class="card-index">C</span>
+          <h3>Manual reporting</h3>
+          <p>Management needed a reusable SQL model with calculations that could be traced to the source.</p>
+        </article>
+      </div>
+
+      <div class="solution-panel reveal">
+        <div>
+          <p class="kicker">The solution</p>
+          <h3>One source for all reporting.</h3>
+        </div>
+        <p>The CSVs preserve the source records. Excel and Sheets expose the business logic. SQL centralizes cleaning, relationships, and quality checks, then produces datasets for Power BI and Looker Studio.</p>
+      </div>
+    </section>
+
+    <section class="section architecture-section" id="architecture">
+      <div class="section-heading light reveal">
+        <p class="kicker">02 · Architecture</p>
+        <h2>A reproducible pipeline from source files to KPIs.</h2>
+      </div>
+
+      <div class="architecture-grid">
+        <article class="sql-card reveal">
+          <div class="terminal-bar"><i></i><i></i><i></i><span>dalia_portafolio.sql</span></div>
+          <pre><code><span class="sql-comment">-- Executive sales totals</span>
+<span class="sql-key">SELECT</span>
+  <span class="sql-field">SUM</span>(ingreso_producto_neto) <span class="sql-key">AS</span> net_revenue,
+  <span class="sql-field">SUM</span>(margen_contribucion) <span class="sql-key">AS</span> contribution_margin,
+  <span class="sql-field">COUNT</span>(<span class="sql-key">DISTINCT</span> id_pedido) <span class="sql-key">AS</span> orders
+<span class="sql-key">FROM</span> mart.ventas_limpias;</code></pre>
+        </article>
+        <div class="architecture-facts reveal" data-delay="1">
+          <article><strong>17 + 17</strong><span>staging and core tables</span></article>
+          <article><strong>9</strong><span>analytical views</span></article>
+          <article><strong>10</strong><span>verified business queries</span></article>
+          <article><strong>0</strong><span>orphaned records</span></article>
+          <p>The project includes a runnable SQLite database and a PostgreSQL implementation, with checks for row counts, referential integrity, and financial reconciliation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section deliverables-section" id="projects">
+      <div class="section-heading reveal">
+        <p class="kicker">03 · Projects</p>
+        <h2>Five projects built on the same data.</h2>
+        <p>Review the source data, transformations, queries, and reports across five tools.</p>
+      </div>
+
+      <div class="deliverables-grid">
+        <article class="deliverable featured reveal">
+          <div class="deliverable-top"><span class="tool-badge">XLSX</span><span class="status complete">Workbook ready</span></div>
+          <h3>Excel · Business analysis</h3>
+          <p>A 23-sheet workbook with source data, transformations, quality checks, cleaned sales, KPIs, and editable charts.</p>
+          <ul><li>Auditable model</li><li>Executive summary</li><li>Prepared data</li></ul>
+          <a href="../downloads/Dalia_Base_Datos_Excel.xlsx" download>Download Excel workbook <span>↗</span></a>
+        </article>
+
+        <article class="deliverable reveal" data-delay="1">
+          <div class="deliverable-top"><span class="tool-badge">GS</span><span class="status complete">Sheet ready</span></div>
+          <h3>Google Sheets · Spreadsheet analysis</h3>
+          <p>A native Google Sheet with array formulas, charts, and an Apps Script that reloads the 17 source files from Drive.</p>
+          <a href="https://docs.google.com/spreadsheets/d/1hdq_IHtAbwbnxTkEoyQRH1QaQgZ4twF82I8k1fqi820/edit" target="_blank" rel="noreferrer">Open Google Sheet <span>↗</span></a>
+        </article>
+
+        <article class="deliverable dark reveal" data-delay="2">
+          <div class="deliverable-top"><span class="tool-badge">SQL</span><span class="status complete">Project ready</span></div>
+          <h3>SQL · Data integration</h3>
+          <p>Staging, core, and mart layers with relational keys, data quality checks, views, and business queries.</p>
+          <a href="../downloads/Dalia_Proyecto_SQL.zip" download>Download SQL project <span>↗</span></a>
+        </article>
+
+        <article class="deliverable reveal" data-delay="3">
+          <div class="deliverable-top"><span class="tool-badge">PBI</span><span class="status complete">Report ready</span></div>
+          <h3>Power BI · Sales performance</h3>
+          <p>Two report pages cover sales and product profitability, with filters for year, product, customer type, and channel. The model relates sales to products, customers, and dates. The report opens in Power BI Desktop with the data loaded.</p>
+          <a href="../downloads/Dalia_Informe_Ejecutivo.pbix" download="Dalia_Informe_Ejecutivo_v2.pbix">Download PBIX report <span>↗</span></a>
+          <a href="../downloads/Dalia_Datos_Power_BI.zip" download>Download CSV data <span>↗</span></a>
+        </article>
+
+        <article class="deliverable reveal" data-delay="4">
+          <div class="deliverable-top"><span class="tool-badge">LS</span><span class="status ready">Datasets ready</span></div>
+          <h3>Looker Studio · Marketing</h3>
+          <p>Prepared datasets for a marketing dashboard covering campaigns, trends, conversion, and product performance.</p>
+          <a href="../downloads/Dalia_Datos_Looker_Studio.zip" download>Download CSV data <span>↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section cloud-section" id="cloud" aria-labelledby="cloud-title">
+      <div class="section-heading reveal">
+        <h2 id="cloud-title">Cloud analytics</h2>
+        <p>Four hands-on exercises with the same Dalia sales dataset. Each uses a CSV exported from the SQL model and checks revenue, margin, and orders against the portfolio totals.</p>
+      </div>
+      <div class="cloud-grid">
+        <article class="cloud-card reveal">
+          <h3>AWS</h3>
+          <p class="cloud-services">Amazon S3 and Athena</p>
+          <p>Store the CSV in S3. Query it in Athena through an external table and a view with typed columns.</p>
+        </article>
+        <article class="cloud-card reveal" data-delay="1">
+          <h3>BigQuery</h3>
+          <p class="cloud-services">Google Cloud Storage and GoogleSQL</p>
+          <p>Load the CSV into a table partitioned by month and clustered by product. Query sales for a specific period.</p>
+        </article>
+        <article class="cloud-card reveal" data-delay="2">
+          <h3>Azure Data Lake</h3>
+          <p class="cloud-services">ADLS Gen2 and Synapse SQL</p>
+          <p>Query a file in the data lake through a serverless Synapse SQL view with an explicit schema.</p>
+        </article>
+        <article class="cloud-card reveal" data-delay="3">
+          <h3>Snowflake</h3>
+          <p class="cloud-services">Internal stage and COPY INTO</p>
+          <p>Load the CSV into a temporary table, check the row counts, and replace the sales snapshot in the warehouse.</p>
+        </article>
+      </div>
+      <div class="cloud-actions reveal">
+        <a class="button button-primary" href="../downloads/Dalia_Analitica_Nube.zip" download>Download the cloud exercises</a>
+        <p>Includes a Spanish guide, SQL scripts, the CSV, and reference results verified in SQLite.</p>
+      </div>
+    </section>
+
+    <section class="section evidence-section" id="excel-preview">
+      <div class="section-heading light reveal">
+        <p class="kicker">04 · Analysis preview</p>
+        <h2>Inside the Excel workbook</h2>
+      </div>
+
+      <div class="workbook-card workbook-detail reveal">
+        <div class="workbook-toolbar">
+          <div>
+            <p class="workbook-label">Summary worksheet</p>
+            <h3>Sales and margin by product</h3>
+          </div>
+          <a class="button button-primary" href="../downloads/Dalia_Base_Datos_Excel.xlsx" download>Download Excel workbook</a>
+        </div>
+        <div class="workbook-table-scroll" tabindex="0" role="region" aria-label="Product sales table">
+          <table class="workbook-table">
+            <thead><tr><th scope="col">Product</th><th scope="col">Units</th><th scope="col">Net revenue (COP)</th><th scope="col">Margin (COP)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Amplifier</th><td>963</td><td>$198,439,950</td><td>$132,955,950</td></tr>
+              <tr><th scope="row" lang="es">Rojo</th><td>508</td><td>$59,223,900</td><td>$39,411,900</td></tr>
+              <tr><th scope="row" lang="es">Negro</th><td>453</td><td>$57,073,400</td><td>$38,047,400</td></tr>
+              <tr><th scope="row" lang="es">Blanco</th><td>361</td><td>$41,144,550</td><td>$27,065,550</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Total</th><td>2,285</td><td>$355,881,800</td><td>$237,480,800</td></tr></tfoot>
+          </table>
+        </div>
+        <p class="workbook-footnote">The full workbook includes source data, cleaning rules, and editable charts.</p>
+      </div>
+
+      <div class="quality-list reveal">
+        <p class="kicker">Data quality checks</p>
+        <ul>
+          <li><span>01</span> Reconciled orders with payments and line items</li>
+          <li><span>02</span> Checked foreign keys for orphaned records</li>
+          <li><span>03</span> Standardized payment methods, city names, and DAW names</li>
+          <li><span>04</span> Deducted approved refunds when calculating net revenue</li>
+          <li><span>05</span> Flagged duplicate email addresses for review</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section downloads-section" id="downloads">
+      <div class="downloads-copy reveal">
+        <p class="kicker">Review the work</p>
+        <h2>Project files</h2>
+        <p>Download the files behind the analysis. Workbooks, reports, and guides are in Spanish, and all data is synthetic.</p>
+      </div>
+      <div class="download-list reveal" data-delay="1">
+        <a href="../downloads/Dalia_Base_Datos_Excel.xlsx" download><span><b>Excel</b><small>Complete analysis workbook</small></span><strong>.xlsx</strong></a>
+        <a href="../downloads/Dalia_Informe_Ejecutivo.pbix" download="Dalia_Informe_Ejecutivo_v2.pbix"><span><b>Power BI</b><small>Editable sales report</small></span><strong>.pbix</strong></a>
+        <a href="../downloads/Dalia_Portafolio.sqlite" download><span><b>SQLite</b><small>Validated database</small></span><strong>.sqlite</strong></a>
+        <a href="../downloads/Dalia_Proyecto_SQL.zip" download><span><b>SQL project</b><small>SQLite, PostgreSQL, and documentation</small></span><strong>.zip</strong></a>
+        <a href="../downloads/Dalia_Analitica_Nube.zip" download><span><b>Cloud analytics</b><small>Four exercises with Dalia data</small></span><strong>.zip</strong></a>
+        <a href="../downloads/Dalia_Fuentes_CSV.zip" download><span><b>Source data</b><small>17 source CSV files</small></span><strong>.zip</strong></a>
+      </div>
+    </section>
+
+    <section class="closing-section" id="contact" aria-labelledby="contact-title">
+      <div class="closing-pedal" aria-hidden="true"><i></i><span>DATA</span></div>
+      <div class="reveal">
+        <h2 id="contact-title">Contact</h2>
+        <p>Get in touch to discuss the project or a data analyst role.</p>
+        <div class="contact-actions">
+          <a class="button button-light" href="https://wa.me/573143146502" target="_blank" rel="noopener noreferrer">Message me on WhatsApp</a>
+          <a class="contact-phone" href="tel:+573143146502">+57 314 314 6502</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand footer-brand"><span class="brand-mark" aria-hidden="true"></span><span>Dalia</span><small>by Apto101</small></div>
+    <p>Synthetic data · Educational portfolio project · 2026</p>
+  </footer>
+</body>
+</html>
